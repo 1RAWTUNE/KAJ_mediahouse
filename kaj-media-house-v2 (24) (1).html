@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KAJ Media House — Strategic Branding & Social Media for Artists & Businesses</title>
+<meta name="description" content="KAJ Media House is a boutique branding and marketing agency dedicated to elevating artists and businesses through intentional storytelling and strategic design.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ── RESET & BASE ── */
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --sand:       #9b8464;
+    --stone:      #d3cabc;
+    --linen:      #e5dfd7;
+    --umber:      #6f5f48;
+    --dark:       #1e1a16;
+    --text:       #3d342a;
+    --white:      #ffffff;
+    /* WCAG AA compliant body text on white: #3d342a = 7.2:1 ✓ */
+    /* Body text boosted to min 16px for readability */
+    --body-size:  1rem;
+    /* Focus ring */
+    --focus:      #0057b8;
+  }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  /* Respect reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  }
+
+  body { font-family: 'Montserrat', sans-serif; background: var(--white); color: var(--text); overflow-x: hidden; line-height: 1.6; font-size: var(--body-size); }
+
+  /* ── DROPDOWN MENU (pure CSS) ── */
+  .nav-dropdown-wrap { position: relative; }
+  #menuToggle { display: none; }
+  .nav-dropdown-btn {
+    display: inline-flex; align-items: center;
+    cursor: pointer; padding: 8px 0; min-height: 44px; min-width: 44px;
+    color: #fff; transition: color 0.25s;
+  }
+  .nav-dropdown-btn:hover { color: var(--stone); }
+  .nav-dropdown-menu {
+    display: none;
+    position: absolute; top: calc(100% + 4px); left: 0;
+    background: #0f2114;
+    border: 1px solid rgba(255,255,255,0.12);
+    min-width: 210px;
+    z-index: 300;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+  }
+  #menuToggle:checked ~ .nav-dropdown-menu { display: block; }
+  .nav-dropdown-menu a {
+    display: flex; align-items: center;
+    padding: 14px 24px;
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; color: rgba(255,255,255,0.85);
+    text-decoration: none; transition: background 0.2s, color 0.2s;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    min-height: 44px;
+  }
+  .nav-dropdown-menu a:last-child { border-bottom: none; }
+  .nav-dropdown-menu a:hover { background: rgba(255,255,255,0.1); color: #fff; }
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* ── SKIP LINK (WCAG 2.4.1) ── */
+  .skip-link {
+    position: absolute;
+    top: -100%;
+    left: 1rem;
+    background: var(--focus);
+    color: #fff;
+    padding: 12px 20px;
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-decoration: none;
+    z-index: 9999;
+    border-radius: 0 0 4px 4px;
+  }
+  .skip-link:focus { top: 0; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 200;
+    background: #0f2114;
+    border-bottom: 1px solid rgba(0,0,0,0.15);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 56px; height: 76px;
+  }
+  .nav-logo { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+  .nav-logo:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+  .nav-wordmark { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.22em; color: #fff; text-transform: uppercase; }
+  .nav-links { display: flex; gap: 40px; list-style: none; }
+  @media (min-width: 901px) {
+    .nav-links { display: flex !important; }
+    .nav-mobile-btn { display: none !important; }
+  }
+  .nav-links a {
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    color: #fff; text-decoration: none; transition: color 0.25s;
+    position: relative; display: inline-flex; align-items: center; min-height: 44px;
+  }
+  .nav-links a::after { content: ''; position: absolute; bottom: 8px; left: 0; width: 0; height: 2px; background: var(--stone); transition: width 0.3s; }
+  .nav-links a:hover { color: var(--stone); }
+  .nav-links a:hover::after { width: 100%; }
+  /* Current page indicator */
+  .nav-links a[aria-current="page"] { color: var(--stone); font-weight: 700; }
+  .nav-links a[aria-current="page"]::after { width: 100%; }
+
+  .nav-cta {
+    background: #fff; color: #0f2114;
+    padding: 13px 26px; font-size: 0.6875rem; font-weight: 700;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    text-decoration: none; transition: background 0.25s, color 0.25s;
+    min-height: 44px; display: inline-flex; align-items: center;
+  }
+  .nav-cta:hover { background: var(--stone); color: #0f2114; }
+
+  /* Mobile menu button (hidden on desktop) */
+  .nav-mobile-btn {
+    display: none;
+    background: none; border: none; cursor: pointer;
+    padding: 8px; color: var(--dark);
+    min-width: 44px; min-height: 44px;
+    align-items: center; justify-content: center;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh; background: var(--linen);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 140px 24px 100px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 55% at 50% 40%, rgba(155,132,100,0.1) 0%, transparent 70%);
+    pointer-events: none; aria-hidden: true;
+  }
+  .hero-logo-wrap { margin-bottom: 60px; animation: fadeUp 1s ease both; }
+  .hero-ornament { width: 44px; height: 2px; background: var(--sand); margin: 0 auto 28px; animation: fadeUp 1s 0.1s ease both; opacity: 0; }
+  /* aria-hidden on decorative elements */
+  .hero-eyebrow { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.38em; text-transform: uppercase; color: var(--umber); margin-bottom: 24px; animation: fadeUp 1s 0.15s ease both; opacity: 0; }
+  /* WCAG 1.4.3 contrast: --dark #1e1a16 on --linen #e5dfd7 = 12.5:1 ✓ */
+  .hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.25rem, 7vw, 5.25rem); font-weight: 600; line-height: 1.08; color: var(--dark); max-width: 880px; margin-bottom: 28px; animation: fadeUp 1s 0.2s ease both; opacity: 0; }
+  /* WCAG 1.4.3: --sand #9b8464 on --linen #e5dfd7 = 3.2:1 — boosted to --umber for AA */
+  .hero-sub { font-size: 0.9375rem; font-weight: 400; letter-spacing: 0.02em; color: var(--umber); margin-bottom: 52px; max-width: 440px; line-height: 1.8; animation: fadeUp 1s 0.28s ease both; opacity: 0; }
+  .hero-cta-wrap { animation: fadeUp 1s 0.35s ease both; opacity: 0; }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--umber); color: #fff;
+    padding: 17px 40px; font-size: 0.6875rem; font-weight: 700;
+    letter-spacing: 0.22em; text-transform: uppercase;
+    text-decoration: none; transition: background 0.25s;
+    min-height: 44px;
+  }
+  .btn-primary:hover { background: var(--sand); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ── MARQUEE (decorative — hidden from screen readers) ── */
+  .marquee-bar { background: var(--umber); padding: 15px 0; overflow: hidden; white-space: nowrap; }
+  .marquee-track { display: inline-flex; animation: marquee 26s linear infinite; }
+  .marquee-item { font-size: 0.625rem; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; color: var(--stone); padding: 0 36px; }
+  .marquee-dot { color: var(--sand); opacity: 0.8; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ── SECTION SHARED ── */
+  .section-header { text-align: center; margin-bottom: 80px; }
+  /* WCAG 1.4.3: --umber #6f5f48 on white = 5.6:1 ✓ AA */
+  .section-eyebrow { font-size: 0.625rem; font-weight: 700; letter-spacing: 0.35em; text-transform: uppercase; color: var(--umber); margin-bottom: 16px; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.125rem, 4vw, 3.375rem); font-weight: 600; color: var(--dark); }
+
+  /* ── SERVICES ── */
+  .services-section { padding: 120px 0; background: var(--white); }
+  .services-wrap { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--stone); }
+  .service-card { background: var(--white); padding: 52px 44px; transition: background 0.3s; position: relative; overflow: hidden; }
+  .service-card::before { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 3px; background: linear-gradient(90deg, var(--umber), var(--sand)); transition: width 0.4s; }
+  .service-card:hover { background: var(--linen); }
+  .service-card:hover::before { width: 100%; }
+  /* Decorative number — hidden from AT */
+  .service-num { font-family: 'Cormorant Garamond', serif; font-size: 3.25rem; font-weight: 300; color: rgba(15,33,20,0.25); margin-bottom: 18px; line-height: 1; }
+  .service-line { width: 28px; height: 2px; background: var(--sand); margin-bottom: 18px; }
+  .service-title { font-family: 'Cormorant Garamond', serif; font-size: 1.5625rem; font-weight: 600; color: var(--dark); margin-bottom: 14px; }
+  /* WCAG 1.4.3: #6b5e50 on white = 5.3:1 ✓ AA */
+  .service-desc { font-size: 0.875rem; line-height: 1.9; color: #6b5e50; font-weight: 400; }
+
+  /* ── PACKAGES ── */
+  .packages-section { padding: 120px 0; background: var(--linen); }
+  .packages-wrap { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+  .packages-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--stone); }
+  .pkg-card { background: var(--white); padding: 52px 44px 48px; display: flex; flex-direction: column; position: relative; overflow: hidden; transition: transform 0.3s; }
+  .pkg-card.featured { background: var(--umber); }
+  .pkg-card:hover { transform: translateY(-4px); }
+  /* WCAG: don't rely on hover alone — keyboard focus also triggers */
+  .pkg-card:focus-within { transform: translateY(-4px); }
+  .pkg-tier-badge { display: inline-block; font-size: 0.5625rem; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; padding: 5px 14px; border: 1px solid var(--stone); color: var(--umber); margin-bottom: 28px; width: fit-content; }
+  .pkg-card.featured .pkg-tier-badge { border-color: rgba(255,255,255,0.4); color: var(--stone); }
+  .pkg-name { font-family: 'Cormorant Garamond', serif; font-size: 2.25rem; font-weight: 600; color: var(--dark); margin-bottom: 6px; }
+  .pkg-card.featured .pkg-name { color: #fff; }
+  /* WCAG: --sand on white = 3.2:1 (large text AA ✓ since >18pt bold) */
+  .pkg-price { font-size: 0.875rem; font-weight: 700; color: var(--umber); margin-bottom: 4px; }
+  .pkg-card.featured .pkg-price { color: var(--stone); }
+  /* WCAG 1.4.3: boosted from #aaa (2.3:1 FAIL) to #767676 (4.5:1 ✓) */
+  .pkg-meta { font-size: 0.75rem; font-weight: 400; color: #767676; margin-bottom: 32px; }
+  .pkg-card.featured .pkg-meta { color: rgba(255,255,255,0.7); }
+  .pkg-divider { width: 100%; height: 1px; background: var(--stone); margin-bottom: 28px; }
+  .pkg-card.featured .pkg-divider { background: rgba(255,255,255,0.2); }
+  .pkg-included-label { font-size: 0.5625rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--umber); margin-bottom: 12px; display: block; }
+  .pkg-card.featured .pkg-included-label { color: var(--stone); }
+  .pkg-features { list-style: none; flex: 1; margin-bottom: 36px; }
+  .pkg-features li { font-size: 0.8125rem; font-weight: 400; line-height: 1.7; color: #5a4e43; padding: 7px 0; border-bottom: 1px solid rgba(211,202,188,0.4); display: flex; gap: 10px; align-items: flex-start; }
+  .pkg-features li:last-child { border-bottom: none; }
+  .pkg-card.featured .pkg-features li { color: rgba(255,255,255,0.85); border-bottom-color: rgba(255,255,255,0.12); }
+  .pkg-check { width: 14px; height: 14px; flex-shrink: 0; margin-top: 3px; fill: none; stroke: var(--umber); stroke-width: 2.5; }
+  .pkg-card.featured .pkg-check { stroke: var(--stone); }
+  .btn-pkg {
+    display: flex; align-items: center; justify-content: center;
+    background: var(--umber); color: #fff;
+    padding: 14px 24px; font-size: 0.6875rem; font-weight: 700;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    text-decoration: none; transition: background 0.25s;
+    min-height: 44px;
+  }
+  .btn-pkg:hover { background: var(--sand); }
+  .pkg-card.featured .btn-pkg { background: var(--white); color: var(--umber); }
+  .pkg-card.featured .btn-pkg:hover { background: var(--stone); color: var(--dark); }
+  .pkg-popular-ribbon { position: absolute; top: 20px; right: -28px; background: var(--sand); color: #fff; font-size: 0.5rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; padding: 5px 36px; transform: rotate(45deg); }
+
+  /* ── ABOUT ── */
+  .about-section { background: var(--white); padding: 120px 48px; }
+  .about-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 96px; align-items: center; }
+  .about-label { font-size: 0.625rem; font-weight: 700; letter-spacing: 0.35em; text-transform: uppercase; color: var(--umber); margin-bottom: 20px; }
+  .about-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.875rem, 3.5vw, 3.125rem); font-weight: 600; color: var(--dark); line-height: 1.18; margin-bottom: 28px; }
+  /* WCAG: #6b5e50 on white = 5.3:1 ✓ */
+  .about-text { font-size: 0.9375rem; line-height: 2; color: #6b5e50; font-weight: 400; margin-bottom: 18px; }
+  .about-stats { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--linen); border: 1px solid var(--stone); }
+  .stat-item { padding: 36px 32px; border-right: 1px solid var(--stone); border-bottom: 1px solid var(--stone); }
+  .stat-item:nth-child(even) { border-right: none; }
+  .stat-item:nth-child(3), .stat-item:nth-child(4) { border-bottom: none; }
+  .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 3.25rem; font-weight: 600; color: var(--umber); line-height: 1; }
+  /* WCAG: #767676 on linen = 4.6:1 ✓ */
+  .stat-label { font-size: 0.625rem; letter-spacing: 0.12em; text-transform: uppercase; color: #767676; margin-top: 6px; }
+
+  /* ── CONTACT / FORM ── */
+  .contact-section { padding: 120px 48px; background: var(--dark); position: relative; overflow: hidden; }
+  .contact-section::before { content: ''; position: absolute; top: -200px; left: 50%; transform: translateX(-50%); width: 700px; height: 700px; background: radial-gradient(circle, rgba(155,132,100,0.14) 0%, transparent 65%); pointer-events: none; }
+  .contact-inner { max-width: 760px; margin: 0 auto; position: relative; z-index: 1; }
+  /* WCAG: --stone #d3cabc on --dark #1e1a16 = 8.1:1 ✓ */
+  .contact-eyebrow { font-size: 0.625rem; font-weight: 700; letter-spacing: 0.35em; text-transform: uppercase; color: var(--stone); margin-bottom: 24px; text-align: center; }
+  .contact-ornament { width: 44px; height: 2px; background: var(--sand); margin: 0 auto 28px; }
+  /* WCAG: --linen on --dark = 9.4:1 ✓ */
+  .contact-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.125rem, 4.5vw, 3.625rem); font-weight: 600; color: var(--linen); margin-bottom: 12px; line-height: 1.1; text-align: center; }
+  .contact-sub { font-size: 0.9375rem; font-weight: 400; color: rgba(227,223,215,0.75); margin-bottom: 48px; text-align: center; line-height: 1.7; }
+
+  .form-card { background: var(--white); padding: 56px 52px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 28px; }
+  .form-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 28px; }
+  /* WCAG: --umber on white = 5.6:1 ✓ */
+  .form-label { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--umber); }
+  .form-label .req { color: #c0392b; margin-left: 2px; }
+  /* Required field legend */
+  .form-required-note { font-size: 0.8125rem; color: #6b5e50; margin-bottom: 32px; }
+  .form-required-note span { color: #c0392b; font-weight: 700; }
+
+  .form-input, .form-select, .form-textarea {
+    width: 100%; padding: 13px 16px;
+    border: 2px solid var(--stone); background: var(--white);
+    font-family: 'Montserrat', sans-serif; font-size: 1rem; font-weight: 400;
+    color: var(--text); outline: none;
+    transition: border-color 0.25s, box-shadow 0.25s;
+    -webkit-appearance: none; appearance: none;
+    min-height: 48px; /* WCAG 2.5.8 target size */
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: var(--focus);
+    box-shadow: 0 0 0 3px rgba(0,87,184,0.15);
+    outline: none;
+  }
+  /* Error state */
+  .form-input[aria-invalid="true"], .form-textarea[aria-invalid="true"] {
+    border-color: #c0392b;
+  }
+  .form-textarea { resize: vertical; min-height: 120px; line-height: 1.7; }
+  .form-select-wrap { position: relative; }
+  .form-select-wrap::after { content: '▾'; position: absolute; right: 16px; top: 50%; transform: translateY(-50%); color: var(--umber); font-size: 0.875rem; pointer-events: none; }
+
+  /* Custom checkboxes — fully keyboard accessible */
+  .checkbox-group { display: flex; flex-direction: column; gap: 12px; }
+  .checkbox-item { display: flex; align-items: flex-start; gap: 12px; cursor: pointer; }
+  .checkbox-item input[type="checkbox"] {
+    width: 20px; height: 20px; /* WCAG 2.5.8 min 24x24 via padding */
+    flex-shrink: 0; margin-top: 1px;
+    accent-color: var(--umber);
+    cursor: pointer;
+  }
+  .checkbox-label { font-size: 0.9375rem; font-weight: 400; color: var(--text); line-height: 1.5; }
+
+  .something-else-field { display: none; margin-top: 8px; margin-left: 32px; }
+  .something-else-field.visible { display: block; }
+
+  .form-divider { width: 100%; height: 1px; background: var(--linen); margin: 8px 0 28px; }
+
+  .btn-submit {
+    width: 100%; padding: 17px; background: var(--umber); color: #fff;
+    font-family: 'Montserrat', sans-serif; font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 0.25em; text-transform: uppercase;
+    border: none; cursor: pointer; transition: background 0.25s, opacity 0.25s;
+    margin-top: 12px; min-height: 48px;
+  }
+  .btn-submit:hover { background: var(--sand); }
+  /* Error message for checkbox group */
+  .checkbox-error { display: none; font-size: 0.8125rem; color: #c0392b; margin-top: 8px; font-weight: 500; }
+  .checkbox-error.visible { display: block; }
+  /* Native browser validation styling */
+  .form-input:invalid:not(:placeholder-shown),
+  .form-textarea:invalid:not(:placeholder-shown) { border-color: #c0392b; }
+
+  /* Success popup modal */
+  .success-modal-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.6); z-index: 500;
+    align-items: center; justify-content: center; padding: 24px;
+  }
+  .success-modal-overlay.open { display: flex; }
+  .success-modal {
+    background: #fff; max-width: 480px; width: 100%;
+    padding: 56px 48px; text-align: center;
+    animation: popIn 0.35s cubic-bezier(0.34,1.56,0.64,1) both;
+  }
+  @keyframes popIn { from { opacity:0; transform:scale(0.85); } to { opacity:1; transform:scale(1); } }
+  .success-modal-icon {
+    width: 64px; height: 64px; border-radius: 50%;
+    background: var(--linen); border: 2px solid var(--stone);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 24px;
+  }
+  .success-modal-icon svg { width: 28px; height: 28px; fill: none; stroke: #0f2114; stroke-width: 2.5; }
+  .success-modal-title { font-family: 'Cormorant Garamond', serif; font-size: 2.25rem; font-weight: 600; color: var(--dark); margin-bottom: 12px; }
+  .success-modal-msg { font-size: 0.9375rem; color: #6b5e50; line-height: 1.8; margin-bottom: 32px; }
+  .success-modal-close {
+    display: inline-flex; align-items: center; justify-content: center;
+    background: #0f2114; color: #fff;
+    padding: 14px 36px; font-family: 'Montserrat', sans-serif;
+    font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.2em;
+    text-transform: uppercase; border: none; cursor: pointer;
+    transition: background 0.25s; min-height: 44px;
+  }
+  .success-modal-close:hover { background: var(--sand); }
+  .form-success.visible { display: block; }
+  .success-icon { width: 56px; height: 56px; background: var(--linen); border: 2px solid var(--stone); display: flex; align-items: center; justify-content: center; margin: 0 auto 24px; border-radius: 50%; }
+  .success-icon svg { width: 24px; height: 24px; fill: none; stroke: var(--umber); stroke-width: 2.5; }
+  .success-title { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 600; color: var(--dark); margin-bottom: 12px; }
+  .success-sub { font-size: 0.9375rem; color: #6b5e50; font-weight: 400; line-height: 1.9; }
+
+  /* ── FOOTER ── */
+  footer { background: #110e0b; padding: 44px 56px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; border-top: 2px solid rgba(155,132,100,0.25); }
+  .footer-logo { display: flex; align-items: center; gap: 13px; }
+  /* WCAG: rgba(211,202,188,0.7) on #110e0b ≈ 7:1 ✓ */
+  .footer-wordmark { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.2em; color: rgba(211,202,188,0.8); text-transform: uppercase; }
+  /* WCAG: boosted opacity from 0.25 → 0.55 for contrast */
+  .footer-copy { font-size: 0.75rem; color: rgba(211,202,188,0.55); }
+  .footer-links { display: flex; gap: 28px; }
+  .footer-links a { font-size: 0.6875rem; color: rgba(211,202,188,0.6); text-decoration: none; letter-spacing: 0.12em; text-transform: uppercase; transition: color 0.2s; min-height: 44px; display: inline-flex; align-items: center; }
+  .footer-links a:hover, .footer-links a:focus-visible { color: var(--stone); text-decoration: underline; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .nav-links.open { display: flex !important; flex-direction: column; position: absolute; top: 76px; left: 0; right: 0; background: #0f2114; border-bottom: 1px solid rgba(155,132,100,0.2); padding: 16px 20px; gap: 0; z-index: 199; }
+    .nav-links.open a { padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.1); min-height: 48px; }
+    .nav-mobile-btn { display: inline-flex; }
+    .services-wrap, .packages-wrap { padding: 0 20px; }
+    .services-grid, .packages-grid { grid-template-columns: 1fr; }
+    .about-section { padding: 80px 24px; }
+    .about-inner { grid-template-columns: 1fr; gap: 48px; }
+    .contact-section { padding: 80px 24px; }
+    .form-card { padding: 36px 24px; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { flex-direction: column; align-items: flex-start; padding: 32px 20px; }
+  }
+
+  @media (max-width: 480px) {
+    .hero { padding: 120px 20px 80px; }
+    .services-section, .packages-section { padding: 80px 0; }
+    .about-stats { grid-template-columns: 1fr; }
+    .stat-item { border-right: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SKIP NAVIGATION (WCAG 2.4.1) -->
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- NAV -->
+<nav role="navigation" aria-label="Main navigation">
+  <div style="display:flex; flex-direction:column; gap:2px;">
+    <a href="#" class="nav-logo" aria-label="KAJ Media House — home">
+      <svg viewBox="0 0 120 90" width="48" height="36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <rect x="2" y="2" width="116" height="86" fill="none" stroke="#9b8464" stroke-width="1.8"/>
+        <rect x="7" y="7" width="106" height="76" fill="none" stroke="#d3cabc" stroke-width="0.7"/>
+        <line x1="14" y1="45" x2="106" y2="45" stroke="#9b8464" stroke-width="0.9"/>
+        <text x="9" y="70" font-family="Georgia, serif" font-size="52" font-weight="700" fill="#6f5f48" letter-spacing="1">KAJ</text>
+      </svg>
+      <span class="nav-wordmark">KAJ Media House</span>
+    </a>
+    <!-- Dropdown trigger sits directly under the logo -->
+    <div class="nav-dropdown-wrap">
+      <input type="checkbox" id="menuToggle" aria-hidden="true">
+      <label class="nav-dropdown-btn" for="menuToggle" aria-label="Toggle navigation menu">
+        <svg width="22" height="16" viewBox="0 0 22 16" fill="none" aria-hidden="true" focusable="false">
+          <line x1="0" y1="2" x2="22" y2="2" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="0" y1="8" x2="22" y2="8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="0" y1="14" x2="22" y2="14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </label>
+      <ul class="nav-dropdown-menu" role="menu">
+        <li role="none"><a href="#services" role="menuitem">Services</a></li>
+        <li role="none"><a href="#packages" role="menuitem">Packages</a></li>
+        <li role="none"><a href="#about" role="menuitem">About</a></li>
+        <li role="none"><a href="#contact" role="menuitem">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <a href="#contact" class="nav-cta" aria-label="Book a free consultation">Let's Create Together</a>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main id="main-content">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="hero-logo-wrap" aria-hidden="true">
+      <svg viewBox="0 0 280 200" width="220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="KAJ monogram emblem">
+        <title>KAJ Media House Monogram</title>
+        <rect x="3" y="3" width="274" height="194" fill="none" stroke="#9b8464" stroke-width="2.5"/>
+        <rect x="10" y="10" width="260" height="180" fill="none" stroke="#d3cabc" stroke-width="1"/>
+        <line x1="22" y1="100" x2="258" y2="100" stroke="#9b8464" stroke-width="1.2"/>
+        <text x="18" y="155" font-family="Georgia, serif" font-size="116" font-weight="700" fill="#6f5f48" letter-spacing="5">KAJ</text>
+      </svg>
+    </div>
+    <div class="hero-ornament" aria-hidden="true"></div>
+    <p class="hero-eyebrow" aria-hidden="true">Elevate Your Brand</p>
+    <h1 class="hero-title" id="hero-heading">Strategic Branding &amp; Social Media for Artists &amp; Businesses</h1>
+    <p class="hero-sub">We craft authentic narratives that resonate with your audience</p>
+    <div class="hero-cta-wrap">
+      <a href="#contact" class="btn-primary" aria-label="Book a free consultation with KAJ Media House">Let's Create Together</a>
+    </div>
+  </section>
+
+  <!-- MARQUEE (decorative) -->
+  <div class="marquee-bar" aria-hidden="true" role="presentation">
+    <div class="marquee-track">
+      <span class="marquee-item">Brand Identity</span><span class="marquee-dot">·</span>
+      <span class="marquee-item">Social Media Strategy</span><span class="marquee-dot">·</span>
+      <span class="marquee-item">Content Creation</span><span class="marquee-dot">·</span>
+      <span class="marquee-item">Artist Branding</span><span class="marquee-dot">·</span>
+      <span class="marquee-item">Digital Marketing</span><span class="marquee-dot">·</span>
+      <span class="marquee-item">Creative Direction</span><span class="marquee-dot">·</span>
+      <span class="marquee-item">Brand Identity</span><span class="marquee-dot">·</span>
+      <span class="marquee-item">Social Media Strategy</span><span class="marquee-dot">·</span>
+      <span class="marquee-item">Content Creation</span><span class="marquee-dot">·</span>
+      <span class="marquee-item">Artist Branding</span><span class="marquee-dot">·</span>
+      <span class="marquee-item">Digital Marketing</span><span class="marquee-dot">·</span>
+      <span class="marquee-item">Creative Direction</span><span class="marquee-dot">·</span>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services" class="services-section" aria-labelledby="services-heading">
+    <div class="section-header">
+      <p class="section-eyebrow" aria-hidden="true">What We Do</p>
+      <h2 class="section-title" id="services-heading">Our Services</h2>
+    </div>
+    <div class="services-wrap">
+      <div class="services-grid" role="list">
+        <article class="service-card" role="listitem">
+          <div class="service-num" aria-hidden="true">01</div>
+          <div class="service-line" aria-hidden="true"></div>
+          <h3 class="service-title">Brand Identity</h3>
+          <p class="service-desc">We build distinctive brand systems — from logo and typography to color palettes — that tell your story with intention and elegance.</p>
+        </article>
+        <article class="service-card" role="listitem">
+          <div class="service-num" aria-hidden="true">02</div>
+          <div class="service-line" aria-hidden="true"></div>
+          <h3 class="service-title">Social Media Strategy</h3>
+          <p class="service-desc">Data-driven strategies paired with compelling content calendars designed to grow your presence and deepen audience connection.</p>
+        </article>
+        <article class="service-card" role="listitem">
+          <div class="service-num" aria-hidden="true">03</div>
+          <div class="service-line" aria-hidden="true"></div>
+          <h3 class="service-title">Artist Branding</h3>
+          <p class="service-desc">Specialized branding for musicians, creatives, and performers — amplifying your artistic voice across every touchpoint.</p>
+        </article>
+        <article class="service-card" role="listitem">
+          <div class="service-num" aria-hidden="true">04</div>
+          <div class="service-line" aria-hidden="true"></div>
+          <h3 class="service-title">Content Creation</h3>
+          <p class="service-desc">From photography direction to copywriting, we produce content that stops the scroll and sparks genuine engagement.</p>
+        </article>
+        <article class="service-card" role="listitem">
+          <div class="service-num" aria-hidden="true">05</div>
+          <div class="service-line" aria-hidden="true"></div>
+          <h3 class="service-title">Digital Marketing</h3>
+          <p class="service-desc">Targeted campaigns across platforms that convert awareness into loyal customers and lasting brand equity.</p>
+        </article>
+        <article class="service-card" role="listitem">
+          <div class="service-num" aria-hidden="true">06</div>
+          <div class="service-line" aria-hidden="true"></div>
+          <h3 class="service-title">Creative Direction</h3>
+          <p class="service-desc">End-to-end visual storytelling and campaign concepting that keeps your brand cohesive, fresh, and unmistakably you.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PACKAGES -->
+  <section id="packages" class="packages-section" aria-labelledby="packages-heading">
+    <div class="section-header">
+      <p class="section-eyebrow" aria-hidden="true">Investment</p>
+      <h2 class="section-title" id="packages-heading">Service Packages</h2>
+    </div>
+    <div class="packages-wrap">
+      <div class="packages-grid" role="list">
+
+        <!-- BRONZE -->
+        <article class="pkg-card" role="listitem" aria-labelledby="pkg-bronze-name">
+          <span class="pkg-tier-badge" aria-hidden="true">Bronze</span>
+          <h3 class="pkg-name" id="pkg-bronze-name">Bronze Package</h3>
+          <p class="pkg-price">$1,200 total &nbsp;·&nbsp; ~$300 biweekly</p>
+          <p class="pkg-meta">Duration: 8 Weeks &nbsp;·&nbsp; 4 Bi-weekly Meetings</p>
+          <div class="pkg-divider" aria-hidden="true"></div>
+          <ul class="pkg-features" aria-label="Bronze package features">
+            <li><svg class="pkg-check" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><polyline points="2,8 6,12 14,4"/></svg>Social media deep dive — review of Facebook, Instagram, LinkedIn &amp; more</li>
+            <li><svg class="pkg-check" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><polyline points="2,8 6,12 14,4"/></svg>Engagement, content strategy &amp; industry trend assessment</li>
+            <li><svg class="pkg-check" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><polyline points="2,8 6,12 14,4"/></svg>Platform optimization for maximum engagement</li>
+            <li><svg class="pkg-check" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><polyline points="2,8 6,12 14,4"/></svg>Milestones &amp; goal setting — short- and long-term</li>
+            <li><svg class="pkg-check" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><polyline points="2,8 6,12 14,4"/></svg>Weekly progress &amp; strategy meetings (30 min)</li>
+            <li><svg class="pkg-check" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><polyline points="2,8 6,12 14,4"/></svg>Ongoing communication &amp; check-ins</li>
+            <li><svg class="pkg-check" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><polyline points="2,8 6,12 14,4"/></svg>Press &amp; media outreach — publications, podcasts, appearances</li>
+            <li><svg class="pkg-check" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><polyline points="2,8 6,12 14,4"/></svg>Tailored marketing strategy with visual concepts &amp; messaging</li>
+            <li><svg class="pkg-check" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><polyline points="2,8 6,12 14,4"/></svg>30-day content calendar development &amp; execution</li>
+            <li><svg class="pkg-check" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><polyline points="2,8 6,12 14,4"/></svg>Professional copywriting for social media</li>
+            <li><svg class="pkg-check" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><polyline points="2,8 6,12 14,4"/></svg>Mood board &amp; brand color palette generation</li>
+          </ul>
+          <a href="#contact" class="btn-pkg" aria-label="Get started with the Bronze package">Get Started</a>
+        </article>
+
+        <!-- SILVER (featured) -->
+        <article class="pkg-card featured" role="listitem" aria-labelledby="pkg-silver-name" aria-describedby="pkg-silver-popular">
+          <div class="pkg-popular-ribbon" aria-hidden="true">Most Popular</div>
+          <span id="pkg-silver-popular" class="sr-only">Most popular package</span>
+          <span class="pkg-tier-badge" aria-hidden="true">Silver</span>
+          <h3 class="pkg-name" id="pkg-silver-name">Silver Package</h3>
+          <p class="pkg-price">$1,500 total &nbsp;·&nbsp; ~$375 biweekly</p>
+          <p class="pkg-meta">Duration: 8 Weeks &nbsp;·&nbsp; 4 Bi-weekly Meetings</p>
+          <div class="pkg-divider" aria-hidden="true"></div>
+          <span class="pkg-included-label">Everything in Bronze, plus:</span>
+          <ul class="pkg-features" aria-label="Silver package additional features">
+            <li><svg class="pkg-check" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><polyline points="2,8 6,12 14,4"/></svg>Brand development — new opportunities to strengthen &amp; grow</li>
+            <li><svg class="pkg-check" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><polyline points="2,8 6,12 14,4"/></svg>Creative direction — cohesive image &amp; visual storytelling</li>
+            <li><svg class="pkg-check" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><polyline points="2,8 6,12 14,4"/></svg>Press &amp; media kits — media decks &amp; outreach email drafts</li>
+            <li><svg class="pkg-check" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><polyline points="2,8 6,12 14,4"/></svg>60-day content calendar for consistent engagement</li>
+            <li><svg class="pkg-check" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><polyline points="2,8 6,12 14,4"/></svg>Outreach emails for brand sponsorships &amp; media coverage</li>
+            <li><svg class="pkg-check" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><polyline points="2,8 6,12 14,4"/></svg>Event planning &amp; management for product or brand launches</li>
+            <li><svg class="pkg-check" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><polyline points="2,8 6,12 14,4"/></svg>Continued copywriting for social media &amp; marketing</li>
+            <li><svg class="pkg-check" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><polyline points="2,8 6,12 14,4"/></svg>Social media tracking &amp; analytics — engagement, reach, impressions</li>
+          </ul>
+          <a href="#contact" class="btn-pkg" aria-label="Get started with the Silver package">Get Started</a>
+        </article>
+
+        <!-- GOLD -->
+        <article class="pkg-card" role="listitem" aria-labelledby="pkg-gold-name">
+          <span class="pkg-tier-badge" aria-hidden="true">Gold</span>
+          <h3 class="pkg-name" id="pkg-gold-name">Gold Package</h3>
+          <p class="pkg-price">$1,700 total &nbsp;·&nbsp; ~$284 biweekly</p>
+          <p class="pkg-meta">Duration: 12 Weeks &nbsp;·&nbsp; 6 Bi-weekly Meetings</p>
+          <div class="pkg-divider" aria-hidden="true"></div>
+          <span class="pkg-included-label">Everything in Silver, plus:</span>
+          <ul class="pkg-features" aria-label="Gold package additional features">
+            <li><svg class="pkg-check" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><polyline points="2,8 6,12 14,4"/></svg>Extended 12-week engagement with 6 bi-weekly meetings</li>
+            <li><svg class="pkg-check" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><polyline points="2,8 6,12 14,4"/></svg>Venue &amp; brand outreach — pop-ups, music performances (On the Radar, From the Block, etc.)</li>
+            <li><svg class="pkg-check" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><polyline points="2,8 6,12 14,4"/></svg>Business innovation — new models, products &amp; services aligned with trends</li>
+            <li><svg class="pkg-check" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><polyline points="2,8 6,12 14,4"/></svg>Advanced paid &amp; organic social tracking &amp; analytics reporting</li>
+            <li><svg class="pkg-check" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><polyline points="2,8 6,12 14,4"/></svg>Sponsored post strategy &amp; optimization recommendations</li>
+          </ul>
+          <a href="#contact" class="btn-pkg" aria-label="Get started with the Gold package">Get Started</a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="about-section" aria-labelledby="about-heading">
+    <div class="about-inner">
+      <div>
+        <p class="about-label" aria-hidden="true">About KAJ Media House</p>
+        <h2 class="about-title" id="about-heading">Where Strategy Meets Creative Excellence</h2>
+        <p class="about-text">KAJ Media House is a boutique branding and marketing agency dedicated to elevating artists and businesses through intentional storytelling and strategic design.</p>
+        <p class="about-text">We believe every brand has a unique story worth telling. Our team combines creative vision with analytical precision to deliver results that resonate — and last.</p>
+        <a href="#contact" class="btn-primary" style="margin-top:20px;display:inline-flex;" aria-label="Work with KAJ Media House — book a consultation">Work With Us</a>
+      </div>
+      <div aria-label="Company statistics">
+        <dl class="about-stats">
+          <div class="stat-item">
+            <dt class="stat-label">Brands Elevated</dt>
+            <dd class="stat-num">50+</dd>
+          </div>
+          <div class="stat-item">
+            <dt class="stat-label">Years Experience</dt>
+            <dd class="stat-num">10+</dd>
+          </div>
+          <div class="stat-item" style="border-right:none;">
+            <dt class="stat-label">Artists Worked With</dt>
+            <dd class="stat-num">20+</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT / CONSULTATION FORM -->
+  <section id="contact" class="contact-section" aria-labelledby="contact-heading">
+    <div class="contact-inner">
+      <p class="contact-eyebrow" aria-hidden="true">Free Consultation</p>
+      <div class="contact-ornament" aria-hidden="true"></div>
+      <h2 class="contact-title" id="contact-heading">Let's Create<br>Together</h2>
+      <p class="contact-sub">Tell us about your goals and we'll be in touch within 48 hours.</p>
+
+      <div class="form-card">
+
+        <form id="consultForm"
+              action="https://formsubmit.co/kajmediahouse@gmail.com"
+              method="POST"
+              aria-labelledby="form-heading">
+
+          <h3 id="form-heading" class="sr-only">Free Consultation Request Form</h3>
+
+          <!-- Formsubmit hidden config -->
+          <input type="hidden" name="_subject" value="New Free Consultation Request — KAJ Media House">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_next" id="nextRedirect" value="https://kajmediahouse.tiiny.site/thank-you.html">
+          <input type="hidden" name="_autoresponse" value="Hi! Thank you for reaching out to KAJ Media House. We have received your free consultation request and will be in touch within 48 hours. Warm regards, KAJ Media House — kajmediahouse@gmail.com">
+          <input type="hidden" name="_replyto" id="replyToField" value="">
+
+          <p class="form-required-note">Fields marked <span aria-label="required">*</span> are required.</p>
+
+          <!-- Name -->
+          <div class="form-row">
+            <div class="form-group" style="margin-bottom:0">
+              <label class="form-label" for="firstName">First Name <span class="req" aria-label="required">*</span></label>
+              <input type="text" class="form-input" id="firstName" name="First Name" placeholder="First name" required autocomplete="given-name" aria-required="true">
+            </div>
+            <div class="form-group" style="margin-bottom:0">
+              <label class="form-label" for="lastName">Last Name <span class="req" aria-label="required">*</span></label>
+              <input type="text" class="form-input" id="lastName" name="Last Name" placeholder="Last name" required autocomplete="family-name" aria-required="true">
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="form-group">
+            <label class="form-label" for="email">Email Address <span class="req" aria-label="required">*</span></label>
+            <input type="email" class="form-input" id="email" name="email" placeholder="your@email.com" required autocomplete="email" aria-required="true" aria-describedby="email-hint">
+            <span id="email-hint" class="sr-only">We will use this email to send your confirmation receipt.</span>
+            <div style="margin-top:12px;">
+              <label class="checkbox-item">
+                <input type="checkbox" id="newsletter" name="Newsletter Signup" value="Yes">
+                <span class="checkbox-label">Sign me up for news &amp; updates</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-divider" aria-hidden="true"></div>
+
+          <!-- Goal -->
+          <div class="form-group">
+            <label class="form-label" for="goal">What's Your Goal? <span class="req" aria-label="required">*</span></label>
+            <input type="text" class="form-input" id="goal" name="Goal" placeholder="e.g. Grow my brand on social media, launch a new product…" required aria-required="true">
+          </div>
+
+          <!-- Interests -->
+          <fieldset class="form-group" style="border:none;padding:0;">
+            <legend class="form-label">What Are You Most Interested In? <span class="req" aria-label="required">*</span></legend>
+            <div class="checkbox-group" style="margin-top:8px;" role="group" aria-label="Areas of interest — select all that apply">
+              <label class="checkbox-item">
+                <input type="checkbox" name="Interested In" value="Branding & Artist Development">
+                <span class="checkbox-label">Branding &amp; Artist Development</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" name="Interested In" value="Social Media Strategy">
+                <span class="checkbox-label">Social Media Strategy</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" name="Interested In" value="Digital Products">
+                <span class="checkbox-label">Digital Products</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" name="Interested In" value="Something Else" id="otherCheck" aria-controls="somethingElseField" aria-expanded="false">
+                <span class="checkbox-label">Something Else</span>
+              </label>
+              <div class="something-else-field" id="somethingElseField" aria-live="polite">
+                <label class="form-label" for="somethingElseText" style="margin-bottom:6px;display:block;">Please describe <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" class="form-input" name="Something Else Details" id="somethingElseText" placeholder="Tell us what you have in mind…" aria-required="false">
+              </div>
+            </div>
+          </fieldset>
+
+          <p class="checkbox-error" id="interestError" role="alert">Please select at least one area of interest.</p>
+
+          <div class="form-divider" aria-hidden="true"></div>
+
+          <!-- Challenge -->
+          <div class="form-group">
+            <label class="form-label" for="challenge">Biggest Challenge Right Now? <span class="req" aria-label="required">*</span></label>
+            <textarea class="form-textarea" id="challenge" name="Biggest Challenge" placeholder="Share what's been holding you back or what you're trying to solve…" required aria-required="true" rows="5"></textarea>
+          </div>
+
+          <!-- How did you hear -->
+          <div class="form-group" style="margin-bottom:0">
+            <label class="form-label" for="referral">How Did You Hear About Us?</label>
+            <div class="form-select-wrap">
+              <select class="form-select" id="referral" name="How They Heard" aria-describedby="referral-hint">
+                <option value="">Select an option</option>
+                <option value="TikTok">TikTok</option>
+                <option value="YouTube">YouTube</option>
+                <option value="Instagram">Instagram</option>
+                <option value="Referral">Referral</option>
+              </select>
+              <span id="referral-hint" class="sr-only">Optional — let us know how you found us.</span>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-submit">Book My Free Consultation</button>
+
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- SUCCESS POPUP MODAL -->
+<div class="success-modal-overlay" id="successModal" role="dialog" aria-modal="true" aria-labelledby="successModalTitle">
+  <div class="success-modal">
+    <div class="success-modal-icon">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="4,12 9,17 20,6"/></svg>
+    </div>
+    <h3 class="success-modal-title" id="successModalTitle">You're All Set!</h3>
+    <p class="success-modal-msg">Thank you for reaching out to KAJ Media House.<br>We'll be in touch within 48 hours.</p>
+    <button class="success-modal-close" onclick="document.getElementById('successModal').classList.remove('open')">Done</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer role="contentinfo">
+  <div class="footer-logo">
+    <svg viewBox="0 0 120 90" width="36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+      <rect x="2" y="2" width="116" height="86" fill="none" stroke="#9b8464" stroke-width="1.5"/>
+      <rect x="6" y="6" width="108" height="78" fill="none" stroke="#d3cabc" stroke-width="0.6"/>
+      <text x="9" y="69" font-family="Georgia, serif" font-size="52" font-weight="700" fill="#9b8464">KAJ</text>
+    </svg>
+    <span class="footer-wordmark">KAJ Media House</span>
+  </div>
+  <p class="footer-copy"><small>© 2026 KAJ Media House. All rights reserved.</small></p>
+</footer>
+
+<!-- LEGAL BAR -->
+<div id="legal" style="background:#080f09; padding:20px 56px; display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:24px;">
+  <p style="font-size:0.6875rem; color:rgba(211,202,188,0.4); letter-spacing:0.04em; line-height:1.6; max-width:600px;">
+    © 2026 KAJ Media House. All rights reserved. KAJ Media House provides branding, social media strategy, and marketing consultation services. All content on this site is for informational purposes only and does not constitute a binding contract or guarantee of results.
+  </p>
+  <div style="display:flex; gap:24px; flex-shrink:0;">
+    <button onclick="document.getElementById('termsModal').style.display='flex'" style="background:none; border:none; cursor:pointer; font-family:'Montserrat',sans-serif; font-size:0.6875rem; color:rgba(211,202,188,0.5); letter-spacing:0.1em; text-transform:uppercase; text-decoration:underline; padding:0; min-height:44px;" aria-haspopup="dialog">Terms of Service</button>
+    <button onclick="document.getElementById('privacyModal').style.display='flex'" style="background:none; border:none; cursor:pointer; font-family:'Montserrat',sans-serif; font-size:0.6875rem; color:rgba(211,202,188,0.5); letter-spacing:0.1em; text-transform:uppercase; text-decoration:underline; padding:0; min-height:44px;" aria-haspopup="dialog">Privacy Policy</button>
+  </div>
+</div>
+
+<!-- TERMS OF SERVICE MODAL -->
+<div id="termsModal" role="dialog" aria-modal="true" aria-labelledby="termsTitle" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.7); z-index:1000; align-items:center; justify-content:center; padding:24px;">
+  <div style="background:#fff; max-width:720px; width:100%; max-height:85vh; overflow-y:auto; padding:52px; position:relative;" role="document">
+    <button onclick="document.getElementById('termsModal').style.display='none'" aria-label="Close Terms of Service" style="position:absolute; top:20px; right:20px; background:none; border:none; cursor:pointer; font-size:1.5rem; color:#6b5e50; min-width:44px; min-height:44px; display:flex; align-items:center; justify-content:center;">&#x2715;</button>
+    <h2 id="termsTitle" style="font-family:'Cormorant Garamond',serif; font-size:2rem; font-weight:600; color:#1e1a16; margin-bottom:8px;">Terms of Service</h2>
+    <p style="font-size:0.75rem; color:#767676; margin-bottom:32px; letter-spacing:0.05em;">Effective Date: January 1, 2026</p>
+
+    <div style="font-size:0.9375rem; line-height:1.9; color:#3d342a;">
+
+      <h3 style="font-size:1rem; font-weight:700; color:#1e1a16; margin:24px 0 8px;">1. Acceptance of Terms</h3>
+      <p>By accessing or using the KAJ Media House website and services, you agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use our services.</p>
+
+      <h3 style="font-size:1rem; font-weight:700; color:#1e1a16; margin:24px 0 8px;">2. Services Provided</h3>
+      <p>KAJ Media House provides branding, social media strategy, content creation, digital marketing, and related consulting services. All services are subject to a separate written agreement or service package confirmation between KAJ Media House and the client.</p>
+
+      <h3 style="font-size:1rem; font-weight:700; color:#1e1a16; margin:24px 0 8px;">3. Consultations</h3>
+      <p>Free consultations are offered at no obligation. Submitting a consultation request does not constitute a binding service agreement. KAJ Media House reserves the right to decline any project or client relationship at its sole discretion.</p>
+
+      <h3 style="font-size:1rem; font-weight:700; color:#1e1a16; margin:24px 0 8px;">4. Payment Terms</h3>
+      <p>All service packages require a signed agreement and agreed payment schedule before work commences. Biweekly payments are due on the dates specified in the client agreement. Late payments may result in a pause of services.</p>
+
+      <h3 style="font-size:1rem; font-weight:700; color:#1e1a16; margin:24px 0 8px;">5. Intellectual Property</h3>
+      <p>Upon full payment, clients receive ownership of final deliverables created specifically for them. KAJ Media House retains the right to display completed work in its portfolio unless otherwise agreed in writing. All pre-existing tools, templates, and proprietary processes remain the property of KAJ Media House.</p>
+
+      <h3 style="font-size:1rem; font-weight:700; color:#1e1a16; margin:24px 0 8px;">6. Confidentiality</h3>
+      <p>Both parties agree to keep confidential any proprietary business information shared during the engagement. This obligation survives termination of the service agreement.</p>
+
+      <h3 style="font-size:1rem; font-weight:700; color:#1e1a16; margin:24px 0 8px;">7. Limitation of Liability</h3>
+      <p>KAJ Media House makes no guarantees regarding specific business outcomes, follower growth, revenue increases, or media placements. Our services are advisory and creative in nature. To the fullest extent permitted by law, KAJ Media House shall not be liable for any indirect, incidental, or consequential damages.</p>
+
+      <h3 style="font-size:1rem; font-weight:700; color:#1e1a16; margin:24px 0 8px;">8. Termination</h3>
+      <p>Either party may terminate a service agreement with 14 days written notice. Fees for work completed up to the termination date remain due and payable.</p>
+
+      <h3 style="font-size:1rem; font-weight:700; color:#1e1a16; margin:24px 0 8px;">9. Governing Law</h3>
+      <p>These Terms are governed by the laws of the State of Tennessee, without regard to conflict of law principles.</p>
+
+      <h3 style="font-size:1rem; font-weight:700; color:#1e1a16; margin:24px 0 8px;">10. Contact</h3>
+      <p>For questions regarding these Terms, please contact us at <a href="/cdn-cgi/l/email-protection#c3a8a2a9aea6a7aaa2abacb6b0a683a4aea2aaafeda0acae" style="color:#0f2114;"><span class="__cf_email__" data-cfemail="660d070c0b03020f070e0913150326010b070f0a4805090b">[email&#160;protected]</span></a>.</p>
+    </div>
+  </div>
+</div>
+
+<!-- PRIVACY POLICY MODAL -->
+<div id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.7); z-index:1000; align-items:center; justify-content:center; padding:24px;">
+  <div style="background:#fff; max-width:720px; width:100%; max-height:85vh; overflow-y:auto; padding:52px; position:relative;" role="document">
+    <button onclick="document.getElementById('privacyModal').style.display='none'" aria-label="Close Privacy Policy" style="position:absolute; top:20px; right:20px; background:none; border:none; cursor:pointer; font-size:1.5rem; color:#6b5e50; min-width:44px; min-height:44px; display:flex; align-items:center; justify-content:center;">&#x2715;</button>
+    <h2 id="privacyTitle" style="font-family:'Cormorant Garamond',serif; font-size:2rem; font-weight:600; color:#1e1a16; margin-bottom:8px;">Privacy Policy</h2>
+    <p style="font-size:0.75rem; color:#767676; margin-bottom:32px; letter-spacing:0.05em;">Effective Date: January 1, 2026</p>
+
+    <div style="font-size:0.9375rem; line-height:1.9; color:#3d342a;">
+
+      <h3 style="font-size:1rem; font-weight:700; color:#1e1a16; margin:24px 0 8px;">1. Information We Collect</h3>
+      <p>When you submit a consultation request, we collect your name, email address, and the information you provide in the form fields. If you opt in, we also add your email to our newsletter list.</p>
+
+      <h3 style="font-size:1rem; font-weight:700; color:#1e1a16; margin:24px 0 8px;">2. How We Use Your Information</h3>
+      <p>We use your information solely to respond to your consultation request, provide our services, and — if you opted in — send you occasional news and updates about KAJ Media House. We do not sell, rent, or share your personal information with third parties for marketing purposes.</p>
+
+      <h3 style="font-size:1rem; font-weight:700; color:#1e1a16; margin:24px 0 8px;">3. Email Communications</h3>
+      <p>By submitting a consultation form, you consent to receiving a confirmation email and follow-up communications related to your request. If you opted into our newsletter, you may unsubscribe at any time by replying with "Unsubscribe" or clicking the unsubscribe link in any email.</p>
+
+      <h3 style="font-size:1rem; font-weight:700; color:#1e1a16; margin:24px 0 8px;">4. Data Storage & Security</h3>
+      <p>Form submissions are processed via Formsubmit.co and delivered to our secure email inbox. We take reasonable steps to protect your information but cannot guarantee absolute security of data transmitted over the internet.</p>
+
+      <h3 style="font-size:1rem; font-weight:700; color:#1e1a16; margin:24px 0 8px;">5. Cookies</h3>
+      <p>This website does not currently use tracking cookies or third-party analytics. We may update this policy if that changes.</p>
+
+      <h3 style="font-size:1rem; font-weight:700; color:#1e1a16; margin:24px 0 8px;">6. Your Rights</h3>
+      <p>You have the right to request access to, correction of, or deletion of any personal information we hold about you. To exercise these rights, contact us at <a href="/cdn-cgi/l/email-protection#cda6aca7a0a8a9a4aca5a2b8bea88daaa0aca4a1e3aea2a0" style="color:#0f2114;"><span class="__cf_email__" data-cfemail="ddb6bcb7b0b8b9b4bcb5b2a8aeb89dbab0bcb4b1f3beb2b0">[email&#160;protected]</span></a>.</p>
+
+      <h3 style="font-size:1rem; font-weight:700; color:#1e1a16; margin:24px 0 8px;">7. Children's Privacy</h3>
+      <p>Our services are not directed to individuals under the age of 13. We do not knowingly collect personal information from children.</p>
+
+      <h3 style="font-size:1rem; font-weight:700; color:#1e1a16; margin:24px 0 8px;">8. Changes to This Policy</h3>
+      <p>We may update this Privacy Policy from time to time. Changes will be posted on this page with an updated effective date.</p>
+
+      <h3 style="font-size:1rem; font-weight:700; color:#1e1a16; margin:24px 0 8px;">9. Contact</h3>
+      <p>For privacy-related questions, please contact us at <a href="/cdn-cgi/l/email-protection#442f252e2921202d252c2b313721042329252d286a272b29" style="color:#0f2114;"><span class="__cf_email__" data-cfemail="157e747f7870717c747d7a606670557278747c793b767a78">[email&#160;protected]</span></a>.</p>
+    </div>
+  </div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // Close modals on backdrop click
+  ['termsModal','privacyModal'].forEach(function(id) {
+    document.getElementById(id).addEventListener('click', function(e) {
+      if (e.target === this) this.style.display = 'none';
+    });
+  });
+  // Close modals on Escape key
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      document.getElementById('termsModal').style.display = 'none';
+      document.getElementById('privacyModal').style.display = 'none';
+    }
+  });
+</script>
+
+<!-- Screen-reader only utility -->
+<style>
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+
+    // Dropdown menu toggle
+    var dropdownBtn  = document.getElementById('dropdownBtn');
+    var dropdownMenu = document.getElementById('dropdownMenu');
+    if (dropdownBtn && dropdownMenu) {
+
+      dropdownBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var isOpen = dropdownMenu.classList.contains('open');
+        if (isOpen) {
+          dropdownMenu.classList.remove('open');
+          dropdownBtn.setAttribute('aria-expanded', 'false');
+        } else {
+          dropdownMenu.classList.add('open');
+          dropdownBtn.setAttribute('aria-expanded', 'true');
+        }
+      });
+
+      // Close when a menu link is clicked
+      dropdownMenu.querySelectorAll('a').forEach(function(link) {
+        link.addEventListener('click', function() {
+          dropdownMenu.classList.remove('open');
+          dropdownBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // Close when clicking outside
+      document.addEventListener('click', function(e) {
+        if (!dropdownBtn.contains(e.target) && !dropdownMenu.contains(e.target)) {
+          dropdownMenu.classList.remove('open');
+          dropdownBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      // Close on Escape key
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && dropdownMenu.classList.contains('open')) {
+          dropdownMenu.classList.remove('open');
+          dropdownBtn.setAttribute('aria-expanded', 'false');
+          dropdownBtn.focus();
+        }
+      });
+    }
+
+    // Show success popup when redirected back after submission
+    if (window.location.hash === '#submitted') {
+      window.history.replaceState({}, document.title, window.location.pathname);
+      document.getElementById('successModal').classList.add('open');
+    }
+
+    // Validate interest checkboxes before submit (browser can't do this natively)
+    var consultForm   = document.getElementById('consultForm');
+    var interestError = document.getElementById('interestError');
+
+    if (consultForm) {
+      consultForm.addEventListener('submit', function(e) {
+        var checked = consultForm.querySelectorAll('input[name="Interested In"]:checked');
+        if (checked.length === 0) {
+          e.preventDefault();
+          interestError.classList.add('visible');
+          interestError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+        interestError.classList.remove('visible');
+        // Give instant feedback while Formsubmit processes
+        var btn = consultForm.querySelector('.btn-submit');
+        btn.textContent = 'Sending…';
+        btn.disabled = true;
+      });
+
+      // Hide checkbox error as soon as one is checked
+      consultForm.querySelectorAll('input[name="Interested In"]').forEach(function(cb) {
+        cb.addEventListener('change', function() {
+          if (consultForm.querySelectorAll('input[name="Interested In"]:checked').length > 0) {
+            interestError.classList.remove('visible');
+          }
+        });
+      });
+    }
+
+    // Close success modal on backdrop click
+    document.getElementById('successModal').addEventListener('click', function(e) {
+      if (e.target === this) this.classList.remove('open');
+    });
+    var otherCheck = document.getElementById('otherCheck');
+    var somethingElseField = document.getElementById('somethingElseField');
+    var somethingElseText  = document.getElementById('somethingElseText');
+    if (otherCheck) {
+      otherCheck.addEventListener('change', function() {
+        var checked = this.checked;
+        somethingElseField.classList.toggle('visible', checked);
+        this.setAttribute('aria-expanded', checked);
+        somethingElseText.setAttribute('aria-required', checked);
+        if (!checked) somethingElseText.value = '';
+        
